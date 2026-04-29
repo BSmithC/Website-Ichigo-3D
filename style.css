@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #0a0a0a;
+    overflow-x: hidden;
+}
+
+:root {
+    --width-df: min(1200px, 90vw);
+    --diameter: 580px;  /* Aumentado de 450px a 580px */
+}
+
+header {
+    width: var(--width-df);
+    height: 70px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.logo img {
+    width: 50px;  /* Tamaño original del logo */
+    display: block;
+}
+
+.menu-icon {
+    color: #fff;
+    cursor: pointer;
+}
+
+.slider {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    margin-top: -70px;
+    position: relative;
+}
+
+.slider .list {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.slider .list .item {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.slider .list .item.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.slider .list .image {
+    width: var(--diameter);
+    height: var(--diameter);
+    background-image: var(--url);
+    background-size: cover;
+    background-position: center;
+    border-radius: 50%;
+    position: relative;
+    transition: transform 0.5s ease, filter 0.5s ease;
+    transform: rotate(-60deg);
+    filter: blur(8px);
+}
+
+.slider .list .item.active .image {
+    transform: rotate(0deg);
+    filter: blur(0);
+}
+
+.slider .list .item .content {
+    position: absolute;
+    top: 20%;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    max-width: 90%;
+    display: grid;
+    grid-template-columns: repeat(2, 380px);
+    gap: 60px;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.slider .list .item .content h2 {
+    font-size: 4rem;
+    font-family: 'Bebas Neue', cursive;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    grid-row: 1 / 3;
+}
+
+.slider .list .item .content p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0.9;
+}
+
+.slider .list .item .content p:last-child {
+    display: flex;
+    align-items: end;
+    padding-bottom: 20px;
+}
+
+.slider .list::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(800px, 80vw);
+    height: 60%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.arrows {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 30px;
+    width: var(--width-df);
+    display: flex;
+    justify-content: space-between;
+    z-index: 20;
+}
+
+.arrows button {
+    all: unset;
+    cursor: pointer;
+    background: rgb(255, 255, 255);
+    padding: 10px 16px;
+    border-radius: 40px;
+    transition: background 0.2s;
+}
+
+.arrows button:hover {
+    background: rgba(255, 123, 0, 0.8);
+}
+
+.arrows button svg {
+    stroke: #ff8800;
+}
+
+.arrows button.d-none {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media screen and (max-width: 900px) {
+    :root {
+        --diameter: 480px;
+    }
+    .slider .list .item .content {
+        grid-template-columns: repeat(2, 280px);
+        gap: 40px;
+    }
+    .slider .list .item .content h2 {
+        font-size: 2.8rem;
+    }
+    .slider .list .item .content p {
+        font-size: 0.85rem;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    :root {
+        --diameter: 380px;
+    }
+    .slider .list .item .content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        top: 15%;
+        gap: 20px;
+    }
+    .slider .list .item .content h2 {
+        font-size: 2.2rem;
+        text-align: center;
+        grid-row: auto;
+    }
+    .slider .list .item .content p {
+        text-align: center;
+        max-width: 90%;
+        margin: 0 auto;
+    }
+    .slider .list .item .content p:last-child {
+        justify-content: center;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    :root {
+        --diameter: 300px;
+    }
+    .slider .list .item .content h2 {
+        font-size: 1.8rem;
+    }
+    .slider .list .item .content p {
+        font-size: 0.75rem;
+    }
+}
